@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            color: white;
+            font-family: "Courier New", sans-serif;
+            overflow: hidden;
+        }
+
+        .screen {
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            letter-spacing: 4px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        input {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 16px 20px;
+            width: 320px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        button {
+            background: white;
+            color: black;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        img {
+            max-width: 80%;
+            max-height: 50vh;
+            margin-bottom: 24px;
+            border-radius: 12px;
+        }
+
+        #screen-error {
+            position: relative;
+            background-image: url("../../static/error.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        #screen-error::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        #screen-error > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            input {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen-main" class="screen active">
+    <h1>The sound of heels approaching while you wait obediently...</h1>
+    <p>Type your guess...</p>
+
+    <input
+            type="text"
+            id="answerInput"
+            autocomplete="off"
+    />
+
+    <button onclick="checkAnswer()">SUBMIT</button>
+</div>
+
+<!-- SCREEN SUCCESS -->
+<div id="screen-success" class="screen">
+
+    <img src="../../static/number9.png" alt="Scene image" />
+
+    <h1>SUC(K)CSE(X)SS!</h1>
+</div>
+
+<!-- SCREEN ERROR -->
+<div id="screen-error" class="screen">
+
+    <h1>ERROR</h1>
+</div>
+
+<script>
+    const correctAnswer = "dominance";
+
+    function checkAnswer() {
+        const input = document
+            .getElementById("answerInput")
+            .value
+            .trim()
+            .toLowerCase();
+
+        if (input === correctAnswer.toLowerCase()) {
+            document.getElementById("screen-main").classList.remove("active");
+            document.getElementById("screen-success").classList.add("active");
+        } else {
+            document.getElementById("screen-main").classList.remove("active");
+            document.getElementById("screen-error").classList.add("active");
+        }
+    }
+
+    document
+        .getElementById("answerInput")
+        .addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+</script>
+
+</body>
+</html>
